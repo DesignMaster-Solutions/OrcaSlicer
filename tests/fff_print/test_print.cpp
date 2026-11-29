@@ -156,12 +156,15 @@ TEST_CASE("Print::validate checks skin and skeleton line widths only for Locked 
         { "skin_infill_line_width",     "100%" },
         { "skeleton_infill_line_width", "100%" },
         { "sparse_infill_pattern",      pattern },
+        // The bare full config has relative E without a G92 E0 in the layer change G-code, which validate rejects first.
+        { "use_relative_e_distances",   "0" },
     });
 
     Slic3r::Print print;
     Slic3r::Model model;
     Slic3r::Test::init_print({ TestMesh::cube_20x20x20 }, print, model, config);
     const StringObjectException err = print.validate();
+    INFO("validate: " << err.string << " (" << err.opt_key << ")");
 
     if (rejected)
         CHECK(err.opt_key == "skin_infill_line_width");
