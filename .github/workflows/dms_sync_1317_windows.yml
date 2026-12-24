@@ -1,0 +1,12 @@
+# Only here to build the #1317 filament sync fix on top of v2.4.3 in this fork. Not part of the fix.
+name: Windows test build of the filament sync fix on v2.4.3
+on:
+  push:
+    branches: [ci/sync-user-preset-2.4.3]
+jobs:
+  windows:
+    uses: ./.github/workflows/build_check_cache.yml
+    with:
+      os: windows-2022
+      build-deps-only: false
+    secrets: inherit
